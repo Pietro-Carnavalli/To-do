@@ -1,22 +1,17 @@
 import { useState } from "react";
+import TodoItem from "./TodoItem";
 
 function App() {
-
-  const [text, setText] = useState('')
-
-  const [task, setTask] = useState([])
+  const [text, setText] = useState('');
+  const [task, setTask] = useState([]);
 
   function handleText(event) {
-    setText(event.target.value)
+    setText(event.target.value);
   }
 
   function handleAddTask() {
-    setTask((prevTask) => {
-
-      return [...prevTask, text]
-    })
-
-    setText('')
+    setTask((prevTask) => [...prevTask, text]);
+    setText('');
   }
 
   return (
@@ -33,7 +28,7 @@ function App() {
       <div>
         <ul>
           {task.map((item, index) => (
-            <li key={index}>{item}</li>
+            <TodoItem key={index} text={item} />
           ))}
         </ul>
       </div>
